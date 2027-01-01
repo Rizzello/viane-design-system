@@ -1,0 +1,22 @@
+---
+const { href = '#main-content', label = 'Skip to main content' } = Astro.props;
+---
+
+<a class="skip viane-focus" href={href}>
+  {label}
+</a>
+<style>
+  .skip {
+    position: fixed;
+    left: 1rem;
+    top: 0.5rem;
+    transform: translateY(calc(-100% - 0.5rem));
+    z-index: 100;
+    background: var(--viane-canvas);
+    padding: 1rem;
+    color: var(--viane-accent);
+  }
+  .skip:focus {
+    transform: translateY(0);
+  }
+</style>

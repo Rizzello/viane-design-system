@@ -1,0 +1,48 @@
+--- a/internals/MenuButton.vue
++++ b/internals/MenuButton.vue
+@@ -17,6 +17,12 @@
+ const value = useVModel(props, 'modelValue', emit, { passive: true })
+ const el = ref<HTMLDivElement>()
+ const menuEl = ref<HTMLDivElement>()
++const buttonEl = ref<HTMLButtonElement>()
++
++function closeMenu() {
++  value.value = false
++  nextTick(() => buttonEl.value?.focus())
++}
+ const offsetX = shallowRef(0)
+ 
+ function updateMenuPosition() {
+@@ -47,8 +53,8 @@
+ </script>
+ 
+ <template>
+-  <div ref="el" class="flex relative">
+-    <button :class="{ disabled }" @click="value = !value">
++  <div ref="el" class="flex relative" @keydown.esc.stop="closeMenu">
++    <button ref="buttonEl" :class="{ disabled }" :disabled="disabled" :aria-expanded="value" @click="value = !value">
+       <slot name="button" :value :class="{ disabled }" />
+     </button>
+     <KeepAlive>
+--- a/internals/SyncControls.vue
++++ b/internals/SyncControls.vue
+@@ -75,7 +75,7 @@
+ <template>
+   <MenuButton>
+     <template #button>
+-      <IconButton title="Change sync settings">
++      <IconButton as="span" title="Change sync settings">
+         <div class="i-carbon:arrow-up mx--1.2 scale-x-80" :class="shouldSend ? 'text-green6 dark:text-green' : 'op30'" />
+         <div class="i-carbon:arrow-down mx--1.2 scale-x-80" :class="shouldReceive ? 'text-green6 dark:text-green' : 'op30'" />
+       </IconButton>
+--- a/internals/NavControls.vue
++++ b/internals/NavControls.vue
+@@ -175,7 +175,7 @@
+ 
+         <MenuButton>
+           <template #button="{ value }">
+-            <IconButton title="More Options" :active="value">
++            <IconButton as="span" title="More Options" :active="value">
+               <div class="i-carbon:settings-adjust" />
+               <div v-if="hasViewerCssFilter" w-2 h-2 bg-primary rounded-full absolute top-0.5 right-0.5 />
+             </IconButton>

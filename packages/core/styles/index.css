@@ -1,0 +1,468 @@
+/* SPDX-License-Identifier: MIT */
+@import '@fontsource-variable/source-serif-4';
+@import '@fontsource-variable/source-serif-4/wght-italic.css';
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import './colors.css';
+@import './typography.css';
+@import './slide-geometry.css';
+.viane {
+  color: var(--viane-text);
+  background: var(--viane-canvas);
+  font: 400 var(--viane-ui)/var(--viane-line-ui) var(--viane-font-ui);
+}
+.viane h1,
+.viane h2,
+.viane h3,
+.viane-heading {
+  font-family: var(--viane-font-editorial);
+  font-weight: 600;
+  color: var(--viane-heading);
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+.viane h1,
+.viane-heading {
+  font-size: var(--viane-h1);
+  line-height: var(--viane-line-h1);
+}
+.viane h2 {
+  font-size: var(--viane-h2);
+  line-height: var(--viane-line-h2);
+}
+.viane h3 {
+  font-size: var(--viane-h3);
+  line-height: var(--viane-line-h3);
+}
+.viane-display {
+  font-size: var(--viane-display);
+  line-height: var(--viane-line-display);
+}
+.viane a,
+.viane-link {
+  color: var(--viane-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.viane a:hover,
+.viane-link:hover {
+  color: var(--viane-accent-hover);
+}
+.viane :focus-visible,
+.viane-focus:focus-visible {
+  outline: 3px solid var(--viane-focus);
+  outline-offset: 3px;
+}
+.viane-prose {
+  font: 400 var(--viane-article)/var(--viane-line-article) var(--viane-font-editorial);
+  max-inline-size: var(--viane-measure);
+  overflow-wrap: anywhere;
+  color: var(--viane-text);
+}
+.viane-meta {
+  font: 400 var(--viane-metadata)/1.5 var(--viane-font-code);
+  color: var(--viane-text-muted);
+}
+.viane-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-block-size: var(--viane-target);
+  min-inline-size: var(--viane-target);
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--viane-accent);
+  border-radius: 2px;
+  background: var(--viane-accent);
+  color: var(--viane-on-accent) !important;
+  font: 500 var(--viane-ui)/1.5 var(--viane-font-ui);
+  text-decoration: none !important;
+  cursor: pointer;
+}
+.viane-button:hover {
+  background: var(--viane-accent-hover);
+  border-color: var(--viane-accent-hover);
+}
+.viane-button:active {
+  background: var(--viane-accent-active);
+}
+.viane-button.secondary {
+  background: var(--viane-canvas);
+  border-color: var(--viane-border-functional);
+  color: var(--viane-heading) !important;
+}
+.viane-button.secondary:hover {
+  background: var(--viane-surface-muted);
+}
+.viane-button:disabled {
+  background: var(--viane-disabled-bg);
+  color: var(--viane-disabled-text) !important;
+  border-color: transparent;
+  cursor: not-allowed;
+}
+.viane-callout {
+  padding: 1rem 1.25rem;
+  border-inline-start: 3px solid var(--callout-fg);
+  background: var(--callout-bg);
+  color: var(--viane-text);
+  margin-block: 1.25rem;
+  border-radius: 2px;
+  overflow-wrap: anywhere;
+}
+.viane-callout-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--callout-fg);
+  font-weight: 600;
+  margin: 0 0 0.4rem;
+}
+.viane-callout p {
+  margin-block: 0.4rem;
+}
+.viane-callout.info {
+  --callout-fg: var(--viane-info-fg);
+  --callout-bg: var(--viane-info-bg);
+}
+.viane-callout.success {
+  --callout-fg: var(--viane-success-fg);
+  --callout-bg: var(--viane-success-bg);
+}
+.viane-callout.warning {
+  --callout-fg: var(--viane-warning-fg);
+  --callout-bg: var(--viane-warning-bg);
+}
+.viane-callout.danger {
+  --callout-fg: var(--viane-danger-fg);
+  --callout-bg: var(--viane-danger-bg);
+}
+.viane-callout.note {
+  --callout-fg: var(--viane-note-fg);
+  --callout-bg: var(--viane-note-bg);
+}
+.viane-code {
+  border: 1px solid var(--viane-border);
+  background: var(--viane-code-bg);
+  border-radius: 2px;
+  min-width: 0;
+}
+.viane-code header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--viane-border);
+}
+.viane-code pre {
+  overflow: auto;
+  max-width: 100%;
+  margin: 0;
+  padding: 1rem;
+  font: 400 var(--viane-code)/var(--viane-line-code) var(--viane-font-code);
+  color: var(--viane-code-plain);
+  white-space: pre;
+}
+.viane-code pre:focus-visible {
+  outline-offset: -3px;
+}
+.viane-code code {
+  font: inherit;
+}
+.viane-code .copy {
+  margin-left: auto;
+  min-width: var(--viane-target);
+  min-height: var(--viane-target);
+}
+.viane-code [role='status'] {
+  font-size: var(--viane-metadata);
+}
+.viane-figure {
+  margin: 1.5rem 0;
+}
+.viane-figure svg,
+.viane-figure img {
+  max-width: 100%;
+  height: auto;
+}
+.viane-figure figcaption {
+  color: var(--viane-text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.viane-figure summary {
+  color: var(--viane-accent);
+  cursor: pointer;
+  min-height: 44px;
+  display: list-item;
+  padding: 0.5rem 0;
+}
+.viane-article-header {
+  max-width: var(--viane-measure);
+  padding-block: var(--viane-space-7);
+  border-block-end: 1px solid var(--viane-border);
+}
+.viane-article-eyebrow {
+  margin: 0 0 var(--viane-space-2);
+  font: 500 var(--viane-metadata)/1.4 var(--viane-font-code);
+  color: var(--viane-accent);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.viane-article-header h1 {
+  margin: 0 0 var(--viane-space-4);
+}
+.viane-article-summary {
+  margin: 0;
+  color: var(--viane-text-secondary);
+  font: 400 var(--viane-article)/var(--viane-line-article) var(--viane-font-editorial);
+}
+.viane-article-meta,
+.viane-project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--viane-space-2) var(--viane-space-5);
+  margin: var(--viane-space-5) 0 0;
+  color: var(--viane-text-secondary);
+  font-size: var(--viane-metadata);
+}
+.viane-article-meta > div,
+.viane-project-meta > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.5rem;
+}
+.viane-article-meta dt,
+.viane-project-meta dt {
+  font-weight: 600;
+  color: var(--viane-heading);
+}
+.viane-article-meta dd,
+.viane-project-meta dd {
+  margin: 0;
+}
+.viane-article-topics,
+.viane-project-stack ul,
+.viane-project-links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.8rem;
+  margin: var(--viane-space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.viane-article-topics li,
+.viane-project-stack li {
+  padding: 0.15rem 0.45rem;
+  border-inline-start: 2px solid var(--viane-accent);
+  background: var(--viane-accent-subtle);
+  color: var(--viane-on-accent-subtle);
+  font-size: var(--viane-metadata);
+}
+.viane-project-summary {
+  padding-block: var(--viane-space-5);
+  border-block-start: 1px solid var(--viane-border);
+}
+.viane-project-summary h2 {
+  margin: 0 0 var(--viane-space-2);
+  font-size: var(--viane-h2);
+  line-height: var(--viane-line-h2);
+}
+.viane-project-description {
+  max-width: var(--viane-measure);
+  margin: 0;
+  color: var(--viane-text);
+}
+.viane-project-stack {
+  margin-block-start: var(--viane-space-4);
+}
+.viane-project-stack p {
+  margin: 0;
+  color: var(--viane-text-secondary);
+  font-size: var(--viane-metadata);
+  font-weight: 600;
+}
+.viane-project-stack ul {
+  margin-block-start: 0.4rem;
+}
+.viane-project-links ul {
+  gap: 0.5rem 1rem;
+  margin-block-start: var(--viane-space-4);
+}
+.viane-project-links a {
+  min-height: var(--viane-target);
+  display: inline-flex;
+  align-items: center;
+}
+.viane-article-preview,
+.viane-project-preview {
+  padding-block: var(--viane-space-4);
+  border-block-start: 1px solid var(--viane-border);
+}
+.viane-article-preview h2,
+.viane-project-preview h2 {
+  margin: 0;
+  font-size: var(--viane-h3);
+  line-height: var(--viane-line-h3);
+}
+.viane-article-preview h2 a,
+.viane-project-preview h2 a {
+  color: var(--viane-heading);
+  text-decoration: none;
+}
+.viane-article-preview h2 a:hover,
+.viane-project-preview h2 a:hover {
+  color: var(--viane-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.viane-preview-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-block-start: 0.4rem;
+  color: var(--viane-text-secondary);
+  font-size: var(--viane-metadata);
+}
+.viane-preview-meta > div {
+  display: flex;
+  gap: 0.35rem;
+}
+.viane-preview-meta dt {
+  font-weight: 600;
+  color: var(--viane-heading);
+}
+.viane-preview-meta dd {
+  margin: 0;
+}
+.viane-preview-description {
+  max-width: var(--viane-measure);
+  margin-block: 0.6rem 0;
+  color: var(--viane-text-secondary);
+}
+.viane-preview-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.8rem;
+  margin: var(--viane-space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.viane-preview-topics li {
+  padding: 0.15rem 0.45rem;
+  border-inline-start: 2px solid var(--viane-accent);
+  background: var(--viane-accent-subtle);
+  color: var(--viane-on-accent-subtle);
+  font-size: var(--viane-metadata);
+}
+.viane-brand {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 140px;
+  isolation: isolate;
+  overflow: hidden;
+}
+.viane-brand > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+.viane-brand-mark {
+  width: 100px;
+  height: 100px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: var(--viane-accent);
+  display: grid;
+  place-items: center;
+}
+.viane-brand-mark svg {
+  width: 100px;
+  height: 100px;
+  display: block;
+}
+.viane-wordmark {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 60px;
+  gap: 0;
+  min-width: 0;
+  text-decoration: none !important;
+  color: var(--viane-heading) !important;
+  background: linear-gradient(90deg, var(--viane-canvas) 75%, transparent);
+  padding: 0.15rem 0.5rem 0.15rem 0;
+}
+.viane-wordmark strong {
+  font: 600 clamp(1.65rem, 4vw, 2.125rem)/1.12 var(--viane-font-editorial);
+  letter-spacing: -0.03em;
+}
+.viane-wordmark small {
+  font: 400 0.875rem/1.5 var(--viane-font-code);
+  color: var(--viane-text-secondary);
+  overflow-wrap: anywhere;
+}
+.viane-brand-grid,
+.viane-life-overlay {
+  color: var(--viane-accent);
+}
+.viane-brand-mark-static {
+  cursor: default;
+}
+.viane-brand.is-animating .viane-brand-mark svg {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .viane *,
+  .viane *::before,
+  .viane *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+}
+@media (forced-colors: active) {
+  .viane :focus-visible {
+    outline-color: Highlight;
+  }
+  .viane-button {
+    border: 1px solid ButtonText;
+  }
+  .viane-callout {
+    border-color: CanvasText;
+  }
+  .viane-brand > svg {
+    display: none;
+  }
+}
+/* Shiki dual-theme variables. */
+.viane-code .astro-code,
+.viane-code .astro-code span {
+  color: var(--shiki-light, var(--viane-code-plain)) !important;
+  background-color: var(--shiki-light-bg, transparent) !important;
+}
+[data-theme='dark'] .viane-code .astro-code,
+[data-theme='dark'] .viane-code .astro-code span,
+.dark .viane-code .astro-code,
+.dark .viane-code .astro-code span {
+  color: var(--shiki-dark, var(--viane-code-plain)) !important;
+  background-color: var(--shiki-dark-bg, transparent) !important;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]):not(.light) .viane-code .astro-code,
+  :root:not([data-theme]):not(.light) .viane-code .astro-code span {
+    color: var(--shiki-dark, var(--viane-code-plain)) !important;
+    background-color: var(--shiki-dark-bg, transparent) !important;
+  }
+}

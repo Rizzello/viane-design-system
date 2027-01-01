@@ -1,0 +1,74 @@
+---
+title: UI shell
+description: The persistent page frame around article, project and index content.
+---
+
+import Brand from '@rizzello/viane-astro/Brand';
+import SkipLink from '@rizzello/viane-astro/SkipLink';
+import ThemeSwitcher from '@rizzello/viane-astro/ThemeSwitcher';
+import { patterns } from '@rizzello/viane-core';
+
+The shell provides identity, primary navigation, a skip link, the main landmark and a small footer. Keep it stable as the page body changes. A table of contents can sit beside the main region on wide screens and move above it on narrow screens.
+
+The preview's theme control is scoped to the shell example, so it does not change the documentation site's theme. On first visit it follows the current site theme.
+
+## Preview
+
+<div id="shell-preview" class="not-content viane-shell-preview viane">
+  <SkipLink href="#shell-main" label="Skip to example content" />
+  <header class="viane-shell-header">
+    <Brand
+      name="Paolo Rizzello"
+      tagline="Software Engineer"
+      href="https://rizzello.dev"
+      pattern={patterns.glider}
+      id="shell-example"
+    />
+    <nav class="viane-shell-nav" aria-label="Primary navigation">
+      <a href="#shell-main" aria-current="page">
+        Overview
+      </a>
+      <a href="#shell-footer">Resources</a>
+    </nav>
+    <ThemeSwitcher target="#shell-preview" storageKey="viane-ui-shell-theme" />
+  </header>
+  <div
+    id="shell-main"
+    class="viane-shell-main"
+    tabindex="-1"
+    role="region"
+    aria-label="Example main content"
+  >
+    <p class="viane-article-eyebrow">Example section</p>
+    <h2>Example page title</h2>
+    <p class="viane-prose">
+      Example page content sits inside the main landmark. The shell keeps navigation and identity
+      consistent across the site.
+    </p>
+  </div>
+  <footer id="shell-footer" class="viane-shell-footer">
+    <span>Example footer text</span>
+    <a href="#shell-main">Back to content</a>
+  </footer>
+</div>
+
+## Structure
+
+Load the shared stylesheet once, place the skip link before the header and give the main landmark the target ID. The brand, navigation and footer are semantic HTML around page content; they do not need to be one large framework component.
+
+```astro
+<body class="viane">
+  <SkipLink />
+  <header>
+    <Brand name="Paolo Rizzello" tagline="Software Engineer" />
+    <nav aria-label="Primary navigation">...</nav>
+    <ThemeSwitcher target="#shell-preview" storageKey="viane-ui-shell-theme" />
+  </header>
+  <main id="main-content" tabindex="-1">
+    <slot />
+  </main>
+  <footer>...</footer>
+</body>
+```
+
+Keep one `<main>` landmark per page. Use a descriptive navigation label when a page has more than one navigation region. The skip link must target the main landmark, and `tabindex="-1"` allows focus to move there after activation.

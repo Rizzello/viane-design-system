@@ -1,0 +1,101 @@
+---
+import Brand from '@rizzello/viane-astro/Brand';
+import ArticlePreview from '@rizzello/viane-astro/ArticlePreview';
+import ProjectPreview from '@rizzello/viane-astro/ProjectPreview';
+import { patterns } from '@rizzello/viane-core';
+const { compact = false } = Astro.props;
+const articles = [
+  {
+    title: 'Example article title',
+    href: 'https://example.com/article-one',
+    summary: 'Example summary text for a technical article.',
+    publishedAt: '2026-01-01',
+    publishedLabel: 'Example date',
+    readingTime: 'Example reading time',
+    topics: ['Example topic'],
+  },
+  {
+    title: 'Another example article',
+    href: 'https://example.com/article-two',
+    summary: 'A second example summary for an article preview.',
+    publishedAt: '2026-01-01',
+    publishedLabel: 'Example date',
+    topics: ['Another topic'],
+  },
+];
+const projects = [
+  {
+    title: 'Example project title',
+    href: 'https://example.com/project-one',
+    description: 'Example description text showing the purpose and scope of a project.',
+    status: 'Example status',
+    technologies: ['Technology one', 'Technology two'],
+  },
+  {
+    title: 'Another example project',
+    href: 'https://example.com/project-two',
+    description: 'A second example description for a project preview.',
+    status: 'Another status',
+    technologies: ['Technology three', 'Technology four'],
+  },
+];
+---
+
+<div class="viane-preview viane not-content" data-compact={compact ? 'true' : 'false'}>
+  {compact ? (
+    <div class="preview-publishing-grid">
+      <section>
+        <h2>Latest article</h2>
+        <ArticlePreview {...articles[0]} />
+      </section>
+      <section>
+        <h2>Selected project</h2>
+        <ProjectPreview {...projects[0]} />
+      </section>
+    </div>
+  ) : (
+    <>
+      <Brand
+        name="Paolo Rizzello"
+        tagline="Software Engineer"
+        href="https://rizzello.dev"
+        pattern={patterns.glider}
+        animation="game-of-life"
+        id="site-preview"
+      />
+      <div class="preview-head">
+        <nav aria-label="Example website" class="preview-nav">
+          <span aria-current="page">Home</span>
+          <span>Blog</span>
+          <span>Projects</span>
+          <span>Talks</span>
+          <span>About</span>
+        </nav>
+      </div>
+      <section>
+        <h2 class="preview-hero">
+          Example headline.
+          <br />A second line.
+        </h2>
+        <p class="viane-prose">Example introduction text for a technical website home page.</p>
+        <a href="https://example.com/profile">Example profile link</a>
+      </section>
+      <section>
+        <h2>Latest articles</h2>
+        {articles.map((article) => (
+          <ArticlePreview {...article} />
+        ))}
+      </section>
+      <section>
+        <h2>Selected projects</h2>
+        {projects.map((project) => (
+          <ProjectPreview {...project} />
+        ))}
+      </section>
+      <section>
+        <h2>Recent talks</h2>
+        <p>Example conference talk</p>
+      </section>
+    </>
+  )}
+</div>

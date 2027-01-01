@@ -1,0 +1,20 @@
+{
+  "name": "Viane Design System",
+  "dockerComposeFile": "../compose.yaml",
+  "service": "workspace",
+  "workspaceFolder": "/workspace",
+  "shutdownAction": "stopCompose",
+  "updateRemoteUserUID": true,
+  "forwardPorts": [4321, 3030, 4173],
+  "portsAttributes": {
+    "4321": { "label": "Astro documentation", "onAutoForward": "notify" },
+    "3030": { "label": "Slidev showcase", "onAutoForward": "notify" },
+    "4173": { "label": "Production preview", "onAutoForward": "notify" }
+  },
+  "postCreateCommand": "pnpm install --frozen-lockfile",
+  "customizations": {
+    "vscode": {
+      "extensions": ["astro-build.astro-vscode", "Vue.volar"]
+    }
+  }
+}

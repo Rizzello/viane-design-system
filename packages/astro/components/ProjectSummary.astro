@@ -1,0 +1,86 @@
+---
+interface ProjectLink {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  role?: string;
+  status?: string;
+  period?: string;
+  technologies?: string[];
+  links?: ProjectLink[];
+  roleTerm?: string;
+  statusTerm?: string;
+  periodTerm?: string;
+  technologiesLabel?: string;
+  linksLabel?: string;
+}
+
+const {
+  title,
+  description,
+  role,
+  status,
+  period,
+  technologies = [],
+  links = [],
+  roleTerm = 'Role',
+  statusTerm = 'Status',
+  periodTerm = 'Period',
+  technologiesLabel = 'Technologies',
+  linksLabel = 'Project resources',
+} = Astro.props;
+---
+
+<article class="viane-project-summary">
+  <header>
+    <h2>{title}</h2>
+    <p class="viane-project-description">{description}</p>
+  </header>
+  {(role || status || period) && (
+    <dl class="viane-project-meta">
+      {role && (
+        <div>
+          <dt>{roleTerm}</dt>
+          <dd>{role}</dd>
+        </div>
+      )}
+      {status && (
+        <div>
+          <dt>{statusTerm}</dt>
+          <dd>{status}</dd>
+        </div>
+      )}
+      {period && (
+        <div>
+          <dt>{periodTerm}</dt>
+          <dd>{period}</dd>
+        </div>
+      )}
+    </dl>
+  )}
+  {technologies.length > 0 && (
+    <div class="viane-project-stack">
+      <p>{technologiesLabel}</p>
+      <ul aria-label={technologiesLabel}>
+        {technologies.map((technology) => (
+          <li>{technology}</li>
+        ))}
+      </ul>
+    </div>
+  )}
+  {links.length > 0 && (
+    <nav class="viane-project-links" aria-label={linksLabel}>
+      <ul>
+        {links.map(({ label, href }) => (
+          <li>
+            <a href={href}>{label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )}
+</article>

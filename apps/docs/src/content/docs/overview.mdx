@@ -1,0 +1,55 @@
+---
+title: Overview
+---
+
+import WebsitePreview from '../../components/WebsitePreview.astro';
+
+Viane is Paolo Rizzello’s personal design system, shared for reuse and adaptation. It is not a general-purpose application UI kit. Its primary purpose is long-form technical content, project documentation and conference talks.
+
+## Principles
+
+- **Content first:** typography and layout convey hierarchy; avoid unnecessary cards and badges.
+- **Accessible by design:** WCAG 2.2 AA is the target, with AAA contrast for primary copy.
+- **Local assets:** fonts and libraries are bundled at build time; no runtime CDN dependency.
+- **Modular foundations:** shared tokens, CSS and geometry; framework-native adapters.
+- **Progressive enhancement:** reading and navigation remain possible without client JavaScript.
+- **Internationalization:** interfaces and content may use different languages; use `lang` correctly.
+
+## Website preview
+
+<WebsitePreview />
+
+The preview contains editorial placeholders, not published articles or actual project releases. Click the glider to test the Game of Life interaction.
+
+## Architecture
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Package</th>
+      <th scope="col">Responsibility</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">
+        <code>@rizzello/viane-core</code>
+      </th>
+      <td>Semantic tokens, themes, fonts, brand geometry, Shiki and Mermaid configuration</td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>@rizzello/viane-astro</code>
+      </th>
+      <td>Astro components</td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>@rizzello/slidev-theme-viane</code>
+      </th>
+      <td>Slidev layouts and components</td>
+    </tr>
+  </tbody>
+</table>
+
+The documentation consumes the same local workspace packages as the applications. The public website and slides are separate consumers of the system, not its source of truth.

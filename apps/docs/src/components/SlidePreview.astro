@@ -1,0 +1,28 @@
+<div class="not-content slide-example">
+  <iframe
+    src={import.meta.env.BASE_URL + 'showcase/?embedded#/1'}
+    title="Viane — Design for clarity: live presentation preview"
+    loading="lazy"
+  ></iframe>
+</div>
+<p class="slide-example-link">
+  <a href={import.meta.env.BASE_URL + 'showcase/'} target="_blank" rel="noopener noreferrer">
+    Open the showcase in a new tab ↗
+  </a>
+</p>
+
+<style>
+  .slide-example {
+    border: 1px solid var(--viane-border);
+    background: var(--viane-canvas);
+  }
+  .slide-example iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+  }
+  .slide-example-link {
+    margin-block: 0.75rem 0;
+  }
+</style>

@@ -1,0 +1,182 @@
+---
+title: Web components
+---
+
+import Button from '@rizzello/viane-astro/Button';
+import Callout from '@rizzello/viane-astro/Callout';
+
+## Actions
+
+<div class="not-content viane" style="display:flex;gap:.75rem;align-items:center;flex-wrap:wrap">
+  <Button>Primary button example</Button>
+  <Button secondary>Secondary button example</Button>
+  <Button disabled>Disabled button example</Button>
+</div>
+
+Use a link for navigation and a button for actions. The component chooses native markup from `href`, `type` and `disabled`. These three demo buttons have no click handlers or navigation. Every active state needs visible keyboard focus. Inline links use underlines.
+
+| Component | Props                                   | Default                                              | Behavior                                                                    |
+| --------- | --------------------------------------- | ---------------------------------------------------- | --------------------------------------------------------------------------- |
+| `Button`  | `href`, `secondary`, `disabled`, `type` | `secondary=false`, `disabled=false`, `type="button"` | Renders an anchor for an enabled `href`; otherwise renders a native button. |
+
+`type` accepts `button`, `submit` or `reset`. A disabled button cannot navigate; disabled links render as disabled buttons.
+
+## Callouts
+
+<div class="not-content viane">
+  <Callout type="info">Example information message.</Callout>
+  <Callout type="success">Example success message.</Callout>
+  <Callout type="warning">Example warning message.</Callout>
+  <Callout type="danger">Example error message.</Callout>
+  <Callout type="note">Example note content.</Callout>
+</div>
+
+```astro
+<Callout type="warning" title="Deprecation">
+  Example implementation detail.
+</Callout>
+```
+
+Use a neutral body and desaturated semantic heading, border and icon. A static callout is an `aside`; do not add `role="alert"` to ordinary editorial content. Use a live region for dynamic messages only when appropriate.
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Component</th>
+      <th scope="col">Props</th>
+      <th scope="col">Default</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">
+        <code>Callout</code>
+      </th>
+      <td>
+        <code>type</code>, <code>title</code>
+      </td>
+      <td>
+        <code>type="note"</code>; the title follows the selected type
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+`type` accepts `info`, `success`, `warning`, `danger` or `note`. Supply a short `title` when the default label does not fit the content.
+
+## Integration components
+
+- `Brand`: name, tagline, link, five-by-five glyph, optional logo animation.
+- `SkipLink`: target link and localized label.
+- `ThemeSwitcher`: system/light/dark selection persisted locally.
+- `CodeBlock`: accessible code region with local dual-theme Shiki and a copy action.
+- `Diagram`: Mermaid source, caption and required equivalent text description.
+- `ArticleHeader`: editorial title, summary and metadata for technical writing.
+- `ArticlePreview`: linked article summary with publication metadata and topics.
+- `ProjectPreview`: linked project summary with status and technologies.
+- `ProjectSummary`: purpose, role, status, technologies and project links.
+
+### Component API
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Component</th>
+      <th scope="col">Required props</th>
+      <th scope="col">Optional props and defaults</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">
+        <code>Brand</code>
+      </th>
+      <td>
+        <code>name</code>, <code>tagline</code>
+      </td>
+      <td>
+        <code>href="/"</code>, <code>pattern=patterns.mosaic</code>, <code>animation="none"</code>,{' '}
+        <code>id="brand"</code>, <code>animateLabel="Animate the Game of Life logo"</code>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>SkipLink</code>
+      </th>
+      <td>—</td>
+      <td>
+        <code>href="#main-content"</code>, <code>label="Skip to main content"</code>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>ThemeSwitcher</code>
+      </th>
+      <td>—</td>
+      <td>
+        <code>label="Color theme"</code>, <code>systemLabel="System"</code>,{' '}
+        <code>lightLabel="Light"</code>, <code>darkLabel="Dark"</code>, optional <code>target</code>{' '}
+        and <code>storageKey</code>; stores an explicit choice in local storage
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>CodeBlock</code>
+      </th>
+      <td>
+        <code>code</code>
+      </td>
+      <td>
+        <code>lang="text"</code>, <code>filename=lang</code>, <code>copyLabel="Copy code"</code>;
+        success and failure status labels can be localized
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>Diagram</code>
+      </th>
+      <td>
+        <code>source</code>, <code>caption</code>, <code>description</code>
+      </td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>ArticleHeader</code>
+      </th>
+      <td>
+        <code>title</code>
+      </td>
+      <td>Summary, author, dates, reading time and topics; labels can be localized</td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>ArticlePreview</code>
+      </th>
+      <td>
+        <code>title</code>, <code>href</code>, <code>summary</code>
+      </td>
+      <td>Publication date, reading time, topics and labels</td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>ProjectPreview</code>
+      </th>
+      <td>
+        <code>title</code>, <code>href</code>, <code>description</code>
+      </td>
+      <td>Status, role, period, technologies and labels</td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>ProjectSummary</code>
+      </th>
+      <td>
+        <code>title</code>, <code>description</code>
+      </td>
+      <td>Role, status, period, technologies, links and metadata labels</td>
+    </tr>
+  </tbody>
+</table>
+
+`Brand.pattern` accepts a non-empty 25-cell pattern on a five-by-five grid. Nine-cell patterns remain supported for compatibility. Its `game-of-life` animation is supported for the canonical glider pattern only. Theme option labels and the skip link can be localized. `CodeBlock` keeps its copy control hidden when JavaScript is unavailable. `Diagram` exposes its caption, equivalent description and source independently of the rendered SVG.

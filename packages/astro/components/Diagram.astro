@@ -1,0 +1,76 @@
+---
+interface Props {
+  source: string;
+  caption: string;
+  description: string;
+}
+const { source, caption, description } = Astro.props;
+---
+
+<figure class="viane-figure" data-viane-diagram>
+  <div data-diagram-render aria-hidden="true"></div>
+  <figcaption>{caption}</figcaption>
+  <p>{description}</p>
+  <details>
+    <summary>Diagram source (Mermaid)</summary>
+    <pre><code>{source}</code></pre>
+  </details>
+</figure>
+<script>
+  import light from '@rizzello/viane-core/mermaid/light.json';
+  import dark from '@rizzello/viane-core/mermaid/dark.json';
+  const diagrams = [...document.querySelectorAll<HTMLElement>('[data-viane-diagram]')];
+  let generation = 0;
+  let mermaidModule: Promise<typeof import('mermaid')> | undefined;
+  let renderQueue = Promise.resolve();
+  let active = false;
+  async function renderNow() {
+    if (!active) return;
+    const version = ++generation;
+    const { default: mermaid } = await (mermaidModule ??= import('mermaid'));
+    if (version !== generation) return;
+    const isDark =
+      document.documentElement.dataset.theme === 'dark' ||
+      document.documentElement.classList.contains('dark') ||
+      (!document.documentElement.dataset.theme &&
+        matchMedia('(prefers-color-scheme: dark)').matches);
+    mermaid.initialize({ startOnLoad: false, ...(isDark ? dark : light) } as any);
+    for (const [index, el] of diagrams.entries()) {
+      try {
+        const source = el.querySelector('code')?.textContent ?? '';
+        const { svg } = await mermaid.render(`viane-diagram-${version}-${index}`, source);
+        if (version === generation) el.querySelector('[data-diagram-render]')!.innerHTML = svg;
+      } catch {
+        /* The equivalent text and source remain available. */
+      }
+    }
+  }
+  function render() {
+    renderQueue = renderQueue.catch(() => {}).then(renderNow);
+  }
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          active = true;
+          observer.disconnect();
+          render();
+        }
+      },
+      { rootMargin: '200px' },
+    );
+    diagrams.forEach((diagram) => observer.observe(diagram));
+  } else {
+    active = true;
+    render();
+  }
+  new MutationObserver(() => {
+    if (active) render();
+  }).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme', 'class'],
+  });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+    if (active) render();
+  });
+</script>

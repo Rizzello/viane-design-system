@@ -1,0 +1,33 @@
+{
+  "name": "@rizzello/viane-core",
+  "version": "0.1.0",
+  "description": "Design tokens, typography, brand geometry, and code and diagram themes for Viane.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rizzello/viane-design-system.git",
+    "directory": "packages/core"
+  },
+  "files": [
+    "tokens.json",
+    "styles",
+    "brand",
+    "shiki",
+    "mermaid",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": "./brand/geometry.mjs",
+    "./tokens": "./tokens.json",
+    "./styles/*": "./styles/*",
+    "./brand/*": "./brand/*",
+    "./shiki/*": "./shiki/*",
+    "./mermaid/*": "./mermaid/*"
+  },
+  "dependencies": {
+    "@fontsource-variable/source-serif-4": "^5.2.0",
+    "@fontsource/ibm-plex-sans": "^5.2.0",
+    "@fontsource/ibm-plex-mono": "^5.2.0"
+  }
+}

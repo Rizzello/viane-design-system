@@ -1,0 +1,26 @@
+{
+  "name": "@rizzello/viane-astro",
+  "version": "0.1.0",
+  "description": "Accessible Astro components for the Viane design system.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rizzello/viane-design-system.git",
+    "directory": "packages/astro"
+  },
+  "files": [
+    "components",
+    "LICENSE"
+  ],
+  "exports": {
+    "./*": "./components/*.astro"
+  },
+  "dependencies": {
+    "@rizzello/viane-core": "workspace:*",
+    "mermaid": "^11.4.0"
+  },
+  "peerDependencies": {
+    "astro": "^6.0.0"
+  }
+}

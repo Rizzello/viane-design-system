@@ -1,0 +1,16 @@
+Viane - Paolo Rizzello's Personal Design System
+Copyright (c) 2026 Paolo Rizzello
+
+Design specifications, original design examples, and documentation (including
+Markdown and MDX prose, but excluding code examples and reserved identity
+marks) are licensed under Creative Commons Attribution 4.0 International
+(CC BY 4.0): see LICENSES/CC-BY-4.0.txt.
+
+Software source code, examples of source code, generated token/theme files,
+CSS and framework adapters are licensed under the MIT License:
+see LICENSES/MIT.txt. The packages each contain the MIT license.
+
+No trademark license or endorsement is granted. Personal identity and reserved
+branding marks are not included in the CC license; no exclusive right is
+claimed in mathematical patterns as such. Third-party assets (including fonts)
+retain their own licenses. See THIRD_PARTY_NOTICES.md.

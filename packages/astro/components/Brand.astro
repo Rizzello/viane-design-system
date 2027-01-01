@@ -1,0 +1,133 @@
+---
+import { headerGrid, markRects, patterns, validPattern } from '@rizzello/viane-core';
+interface Props {
+  name: string;
+  tagline: string;
+  href?: string;
+  pattern?: number[];
+  animation?: 'game-of-life' | 'none';
+  id?: string;
+  animateLabel?: string;
+}
+const {
+  name,
+  tagline,
+  href = '/',
+  pattern = patterns.mosaic,
+  animation = 'none',
+  id = 'brand',
+  animateLabel = 'Animate the Game of Life logo',
+} = Astro.props;
+validPattern(pattern);
+const legacyGlider = [0, 1, 0, 0, 0, 1, 1, 1, 1];
+const animated =
+  animation === 'game-of-life' &&
+  [patterns.glider, legacyGlider].some((glider) => pattern.join('') === glider.join(''));
+---
+
+<div class="viane-brand" data-viane-brand data-animated={animated ? 'true' : 'false'}>
+  <svg
+    class="viane-brand-grid"
+    aria-hidden="true"
+    viewBox="0 0 1120 140"
+    preserveAspectRatio="xMinYMid slice"
+    set:html={headerGrid(id)}
+  />
+  {animated ? (
+    <button class="viane-brand-mark viane-focus" type="button" aria-label={animateLabel}>
+      <svg aria-hidden="true" viewBox="0 0 100 100" set:html={markRects(pattern)} />
+    </button>
+  ) : (
+    <span class="viane-brand-mark viane-brand-mark-static" aria-hidden="true">
+      <svg viewBox="0 0 100 100" set:html={markRects(pattern)} />
+    </span>
+  )}
+  <a class="viane-wordmark" href={href}>
+    <strong>{name}</strong>
+    <small>{tagline}</small>
+  </a>
+  {animated && (
+    <svg
+      class="viane-life-overlay"
+      aria-hidden="true"
+      viewBox="0 0 1120 140"
+      preserveAspectRatio="xMinYMid slice"
+    />
+  )}
+</div>
+<script>
+  import { nextGenerationOnTorus, gliderCells } from '@rizzello/viane-core';
+  for (const brand of document.querySelectorAll<HTMLElement>(
+    '[data-viane-brand][data-animated=true]',
+  )) {
+    const button = brand.querySelector<HTMLButtonElement>('button')!;
+    const overlay = brand.querySelector<SVGElement>('.viane-life-overlay')!;
+    let running = false;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const forcedColors = matchMedia('(forced-colors: active)');
+    button.addEventListener('click', () => {
+      if (running || reduced.matches || forcedColors.matches) return;
+      running = true;
+      brand.classList.add('is-animating');
+      let frame = -1;
+      let start = performance.now();
+      // Simulate one lap on a virtual 56×56 board; only the header's seven rows are rendered.
+      const boardSize = 56;
+      const totalGenerations = boardSize * 4;
+      const exitGeneration = 20;
+      const reentryGeneration = 209;
+      const visibleOutDuration = 750;
+      const offscreenDuration = 250;
+      const visibleReturnDuration = 600;
+      const duration = visibleOutDuration + offscreenDuration + visibleReturnDuration;
+      const frames = [gliderCells.map(([x, y]) => [x + 1, y + 1])];
+      for (let i = 1; i <= totalGenerations; i++)
+        frames.push(nextGenerationOnTorus(frames[i - 1], boardSize, boardSize));
+      function animate(now: number) {
+        const elapsed = now - start;
+        if (elapsed >= duration || reduced.matches || forcedColors.matches) {
+          overlay.replaceChildren();
+          brand.classList.remove('is-animating');
+          running = false;
+          return;
+        }
+        let n: number;
+        if (elapsed < visibleOutDuration)
+          n = Math.floor((elapsed / visibleOutDuration) * exitGeneration);
+        else if (elapsed < visibleOutDuration + offscreenDuration)
+          n =
+            exitGeneration +
+            Math.floor(
+              ((elapsed - visibleOutDuration) / offscreenDuration) *
+                (reentryGeneration - exitGeneration),
+            );
+        else
+          n =
+            reentryGeneration +
+            Math.floor(
+              ((elapsed - visibleOutDuration - offscreenDuration) / visibleReturnDuration) *
+                (totalGenerations - reentryGeneration),
+            );
+        n = Math.min(totalGenerations, n);
+        if (n !== frame) {
+          frame = n;
+          overlay.replaceChildren(
+            ...frames[n]
+              .filter(([, y]) => y < 7)
+              .map(([x, y]) => {
+                const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                rect.setAttribute('x', String(x * 20));
+                rect.setAttribute('y', String(y * 20));
+                rect.setAttribute('width', '20');
+                rect.setAttribute('height', '20');
+                rect.setAttribute('fill', 'currentColor');
+                return rect;
+              }),
+          );
+        }
+        requestAnimationFrame(animate);
+      }
+      requestAnimationFrame(animate);
+    });
+  }
+</script>

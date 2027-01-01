@@ -1,0 +1,67 @@
+---
+interface Props {
+  title: string;
+  href: string;
+  description: string;
+  status?: string;
+  role?: string;
+  period?: string;
+  technologies?: string[];
+  statusTerm?: string;
+  roleTerm?: string;
+  periodTerm?: string;
+  technologiesLabel?: string;
+}
+
+const {
+  title,
+  href,
+  description,
+  status,
+  role,
+  period,
+  technologies = [],
+  statusTerm = 'Status',
+  roleTerm = 'Role',
+  periodTerm = 'Period',
+  technologiesLabel = 'Technologies',
+} = Astro.props;
+---
+
+<article class="viane-project-preview">
+  <header>
+    <h2>
+      <a href={href}>{title}</a>
+    </h2>
+    {(status || role || period) && (
+      <dl class="viane-preview-meta">
+        {status && (
+          <div>
+            <dt>{statusTerm}</dt>
+            <dd>{status}</dd>
+          </div>
+        )}
+        {role && (
+          <div>
+            <dt>{roleTerm}</dt>
+            <dd>{role}</dd>
+          </div>
+        )}
+        {period && (
+          <div>
+            <dt>{periodTerm}</dt>
+            <dd>{period}</dd>
+          </div>
+        )}
+      </dl>
+    )}
+  </header>
+  <p class="viane-preview-description">{description}</p>
+  {technologies.length > 0 && (
+    <ul class="viane-preview-topics" aria-label={technologiesLabel}>
+      {technologies.map((technology) => (
+        <li>{technology}</li>
+      ))}
+    </ul>
+  )}
+</article>

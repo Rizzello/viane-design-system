@@ -1,0 +1,35 @@
+---
+title: Brand & mark
+---
+
+import BrandPlayground from '../../components/BrandPlayground.astro';
+import Brand from '@rizzello/viane-astro/Brand';
+import { patterns } from '@rizzello/viane-core';
+
+The official Viane mark is Mosaic: a center cell framed diagonally by four cells on a five-by-five grid. The personal Rizzello mark is the Conway glider. The mark fills complete cells, without inset, border radius or independent outlines. A continuous surrounding grid shares its coordinates.
+
+<BrandPlayground />
+
+## Personal identity
+
+<div class="not-content viane-preview viane">
+  <Brand
+    name="Paolo Rizzello"
+    tagline="Software Engineer"
+    href="https://rizzello.dev"
+    pattern={patterns.glider}
+    animation="game-of-life"
+    id="personal-brand"
+  />
+</div>
+
+Click the glider or use Enter/Space. It evolves continuously on a larger virtual grid: it moves diagonally down and right, leaves the visible header, completes its path off-screen, then re-enters from the upper left and returns to its starting position. The off-screen portion is accelerated; the full animation lasts about 1.6 seconds. Nothing starts automatically, and reduced-motion preferences disable it. The name link and logo button have distinct actions.
+
+The web header uses a 100px logo composed of five-by-five 20px cells, a 20px gap and a 140px container that centers the name, tagline and mark vertically. The surrounding grid uses the same 20px module and fades horizontally. Decorative grid lines are hidden from assistive technology; the glyph itself is inside the named brand link or control.
+
+```js
+const mosaic = [0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0];
+const glider = [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0];
+```
+
+The glyph gallery includes Lettermark, Mosaic, Spiral, Steps, Assembly, Frame, Glider and Offset. `Brand.pattern` accepts a non-empty 25-cell binary configuration; nine-cell patterns remain supported for compatibility. Game of Life animation is available only for the canonical glider pattern.

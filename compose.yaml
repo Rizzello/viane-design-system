@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: MIT
+services:
+  workspace:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    working_dir: /workspace
+    init: true
+    command: sleep infinity
+    volumes:
+      - .:/workspace
+      - pnpm-store:/pnpm/store
+      - root-node-modules:/workspace/node_modules
+      - docs-node-modules:/workspace/apps/docs/node_modules
+      - showcase-node-modules:/workspace/apps/slidev-showcase/node_modules
+      - core-node-modules:/workspace/packages/core/node_modules
+      - astro-node-modules:/workspace/packages/astro/node_modules
+      - slidev-theme-node-modules:/workspace/packages/slidev-theme/node_modules
+    ports:
+      - '4321:4321'
+      - '3030:3030'
+      - '4173:4173'
+    environment:
+      PNPM_CONFIG_STORE_DIR: /pnpm/store
+      HOST: 0.0.0.0
+
+volumes:
+  pnpm-store:
+  root-node-modules:
+  docs-node-modules:
+  showcase-node-modules:
+  core-node-modules:
+  astro-node-modules:
+  slidev-theme-node-modules:

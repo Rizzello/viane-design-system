@@ -1,0 +1,25 @@
+---
+import { markRects } from '@rizzello/viane-core';
+const { siteTitleHref } = Astro.locals.starlightRoute;
+---
+
+<a class="viane-site-name" href={siteTitleHref}>
+  <svg viewBox="0 0 100 100" width="30" height="30" aria-hidden="true" set:html={markRects()} />{' '}
+  <span>Viane</span>
+</a>
+<style>
+  .viane-site-name {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--viane-accent);
+    text-decoration: none;
+  }
+  .viane-site-name span {
+    font: 600 1.65rem/1.2 var(--viane-font-editorial);
+    color: var(--viane-heading);
+  }
+  .viane-site-name svg {
+    flex: none;
+  }
+</style>

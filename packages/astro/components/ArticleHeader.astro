@@ -1,0 +1,84 @@
+---
+interface Props {
+  title: string;
+  summary?: string;
+  eyebrow?: string;
+  author?: string;
+  authorHref?: string;
+  publishedAt?: string;
+  publishedLabel?: string;
+  updatedAt?: string;
+  updatedLabel?: string;
+  readingTime?: string;
+  topics?: string[];
+  authorTerm?: string;
+  publishedTerm?: string;
+  updatedTerm?: string;
+  readingTimeTerm?: string;
+  topicsLabel?: string;
+}
+
+const {
+  title,
+  summary,
+  eyebrow,
+  author,
+  authorHref,
+  publishedAt,
+  publishedLabel = publishedAt,
+  updatedAt,
+  updatedLabel = updatedAt,
+  readingTime,
+  topics = [],
+  authorTerm = 'By',
+  publishedTerm = 'Published',
+  updatedTerm = 'Updated',
+  readingTimeTerm = 'Reading time',
+  topicsLabel = 'Topics',
+} = Astro.props;
+---
+
+<header class="viane-article-header">
+  {eyebrow && <p class="viane-article-eyebrow">{eyebrow}</p>}
+  <h1>{title}</h1>
+  {summary && <p class="viane-article-summary">{summary}</p>}
+  {(author || publishedAt || updatedAt || readingTime) && (
+    <dl class="viane-article-meta">
+      {author && (
+        <div>
+          <dt>{authorTerm}</dt>
+          <dd>{authorHref ? <a href={authorHref}>{author}</a> : author}</dd>
+        </div>
+      )}
+      {publishedAt && (
+        <div>
+          <dt>{publishedTerm}</dt>
+          <dd>
+            <time datetime={publishedAt}>{publishedLabel}</time>
+          </dd>
+        </div>
+      )}
+      {updatedAt && (
+        <div>
+          <dt>{updatedTerm}</dt>
+          <dd>
+            <time datetime={updatedAt}>{updatedLabel}</time>
+          </dd>
+        </div>
+      )}
+      {readingTime && (
+        <div>
+          <dt>{readingTimeTerm}</dt>
+          <dd>{readingTime}</dd>
+        </div>
+      )}
+    </dl>
+  )}
+  {topics.length > 0 && (
+    <ul class="viane-article-topics" aria-label={topicsLabel}>
+      {topics.map((topic) => (
+        <li>{topic}</li>
+      ))}
+    </ul>
+  )}
+</header>

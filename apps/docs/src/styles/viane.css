@@ -1,0 +1,310 @@
+@import '@rizzello/viane-core/styles/index.css';
+:root,
+:root[data-theme='light'],
+:root[data-theme='dark'] {
+  --sl-font: var(--viane-font-ui);
+  --sl-font-mono: var(--viane-font-code);
+  --sl-color-bg: var(--viane-canvas);
+  --sl-color-bg-nav: var(--viane-canvas);
+  --sl-color-bg-sidebar: var(--viane-canvas);
+  --sl-color-bg-inline-code: var(--viane-code-bg);
+  --sl-color-hairline: var(--viane-border);
+  --sl-color-hairline-light: var(--viane-border);
+  --sl-color-hairline-shade: var(--viane-border);
+  --sl-color-text: var(--viane-text);
+  --sl-color-text-accent: var(--viane-accent);
+  --sl-color-accent: var(--viane-accent);
+  --sl-color-accent-high: var(--viane-heading);
+  --sl-color-accent-low: var(--viane-accent-subtle);
+  --sl-color-white: var(--viane-heading);
+  --sl-color-gray-1: var(--viane-text);
+  --sl-color-gray-2: var(--viane-text-secondary);
+  --sl-color-gray-3: var(--viane-text-muted);
+  --sl-color-gray-4: var(--viane-border-functional);
+  --sl-color-gray-5: var(--viane-border);
+  --sl-color-gray-6: var(--viane-surface-muted);
+  --sl-color-gray-7: var(--viane-canvas);
+  --sl-color-black: var(--viane-canvas);
+  --sl-content-width: 52rem;
+  --sl-text-body: 1rem;
+}
+html {
+  background: var(--viane-canvas);
+  color: var(--viane-text);
+}
+.sl-markdown-content h1,
+.sl-markdown-content h2,
+.sl-markdown-content h3,
+#_top {
+  font-family: var(--viane-font-editorial);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--viane-heading);
+}
+.sl-markdown-content h1 {
+  font-size: var(--viane-h1);
+  line-height: var(--viane-line-h1);
+}
+.sl-markdown-content h2 {
+  font-size: var(--viane-h2);
+  line-height: var(--viane-line-h2);
+}
+.sl-markdown-content h3 {
+  font-size: var(--viane-h3);
+  line-height: var(--viane-line-h3);
+}
+#_top {
+  font-size: var(--viane-display);
+  line-height: var(--viane-line-display);
+}
+.sl-markdown-content a {
+  color: var(--viane-accent);
+  text-underline-offset: 0.2em;
+}
+.sl-markdown-content :focus-visible,
+body :focus-visible {
+  outline: 3px solid var(--viane-focus);
+  outline-offset: 3px;
+}
+.sl-markdown-content > p {
+  font: 400 1.1875rem/1.7 var(--viane-font-editorial);
+}
+.sl-markdown-content .viane-brand {
+  margin-block: 0;
+}
+.sl-markdown-content :is(.viane-callout, .viane-code, .viane-figure) * + * {
+  margin-top: 0;
+}
+.sl-markdown-content .viane-wordmark small {
+  font-size: 0.875rem;
+}
+.sl-markdown-content pre {
+  background: var(--viane-code-bg);
+  padding: 1rem;
+  overflow: auto;
+  max-width: 100%;
+}
+.sl-markdown-content pre:focus-visible {
+  outline-offset: -3px;
+}
+.sl-markdown-content .astro-code,
+.sl-markdown-content .astro-code span {
+  color: var(--shiki-light, var(--viane-code-plain));
+  background-color: var(--shiki-light-bg, transparent);
+}
+:root[data-theme='dark'] .sl-markdown-content .astro-code,
+:root[data-theme='dark'] .sl-markdown-content .astro-code span {
+  color: var(--shiki-dark, var(--viane-code-plain));
+  background-color: var(--shiki-dark-bg, transparent);
+}
+.sl-markdown-content .viane-brand-mark {
+  margin-top: 0;
+}
+.sidebar-content a[aria-current='page'] {
+  background: var(--viane-accent-subtle);
+  color: var(--viane-on-accent-subtle);
+  font-weight: 600;
+  border-inline-start: 2px solid var(--viane-accent);
+}
+.viane-preview {
+  border: 1px solid var(--viane-border);
+  padding: 1.5rem;
+  background: var(--viane-canvas);
+  color: var(--viane-text);
+  min-width: 0;
+}
+.viane-preview h2,
+.viane-preview h3 {
+  color: var(--viane-heading);
+}
+.viane-preview .viane-brand {
+  min-height: 140px;
+}
+.viane-preview [data-viane-brand] svg {
+  margin: 0;
+}
+.viane-preview a {
+  color: var(--viane-accent);
+}
+.viane-preview > section + section {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--viane-border);
+  padding-top: 1rem;
+}
+.viane-preview .preview-head {
+  margin-block-start: var(--viane-space-4);
+  border-block-end: 1px solid var(--viane-heading);
+  padding-block-end: var(--viane-space-4);
+}
+.viane-preview .preview-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font: 500 0.9rem var(--viane-font-ui);
+}
+.viane-preview .preview-nav a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.viane-preview .preview-hero {
+  font-size: clamp(1.9rem, 4vw, 2.7rem);
+  line-height: 1.18;
+}
+.viane-preview .preview-head + section {
+  padding-block-start: var(--viane-space-6);
+}
+.viane-preview .preview-head + section .preview-hero {
+  margin: 0 0 var(--viane-space-4);
+}
+.viane-preview .preview-head + section .viane-prose {
+  margin-block: 0 var(--viane-space-4);
+}
+.viane-preview .preview-entry {
+  border-bottom: 1px solid var(--viane-border);
+  padding: 0.8rem 0;
+}
+.viane-preview .preview-entry h3 {
+  margin: 0.25rem 0;
+  font-size: 1.45rem;
+}
+.viane-preview .preview-entry p {
+  margin: 0.25rem 0;
+}
+.viane-preview .viane-meta {
+  font-size: 0.8rem;
+}
+.viane-preview[data-compact='true'] {
+  padding: 1rem;
+}
+.viane-preview[data-compact='true'] .preview-publishing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.viane-preview[data-compact='true'] .preview-publishing-grid section {
+  min-width: 0;
+}
+.viane-preview[data-compact='true'] .preview-publishing-grid h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+.viane-preview[data-compact='true'] .viane-preview-topics {
+  margin-top: 0.5rem;
+}
+@media (max-width: 620px) {
+  .viane-preview[data-compact='true'] .preview-publishing-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.viane-layout-preview {
+  border: 1px solid var(--viane-border);
+  padding: clamp(1rem, 3vw, 2rem);
+  background: var(--viane-canvas);
+}
+.viane-layout-preview > h2:not(:first-child) {
+  margin-block-start: 2rem;
+}
+.viane-layout-body {
+  margin: 2rem auto 0;
+}
+.viane-layout-body h2 {
+  margin-block: 2rem 0.5rem;
+}
+.viane-layout-body p {
+  margin-block: 0.75rem;
+}
+.viane-shell-preview {
+  position: relative;
+  border: 1px solid var(--viane-border);
+  padding: clamp(1rem, 3vw, 2rem);
+  background: var(--viane-canvas);
+}
+.viane-shell-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding-block-end: 1rem;
+  border-block-end: 1px solid var(--viane-border);
+}
+.viane-shell-header .viane-brand {
+  grid-column: 1/-1;
+  min-height: 120px;
+}
+.viane-shell-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+.viane-shell-nav a {
+  min-height: var(--viane-target);
+  display: inline-flex;
+  align-items: center;
+}
+.viane-shell-nav a[aria-current='page'] {
+  font-weight: 600;
+  text-decoration-thickness: 2px;
+}
+.viane-shell-header > label {
+  justify-self: end;
+}
+.viane-shell-main {
+  max-width: var(--viane-measure);
+  min-height: 14rem;
+  margin-inline: auto;
+  padding-block: 2rem;
+}
+.viane-shell-main h2 {
+  margin-block: 0.25rem 0.75rem;
+}
+.viane-shell-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--viane-border);
+  font-size: var(--viane-metadata);
+}
+@media (max-width: 600px) {
+  .viane-shell-header {
+    grid-template-columns: 1fr;
+  }
+  .viane-shell-header .viane-brand {
+    grid-column: auto;
+  }
+  .viane-shell-header > label {
+    justify-self: start;
+  }
+}
+@media (max-width: 540px) {
+  .viane-preview {
+    padding: 1rem;
+  }
+  .viane-preview .viane-brand {
+    gap: 12px;
+  }
+  .viane-preview .viane-wordmark strong {
+    font-size: 1.4rem;
+  }
+  .viane-preview .viane-wordmark small {
+    font-size: 0.75rem;
+  }
+}
+
+/* Search label must match the visible accessible name; the key binding remains available. */
+button[data-open-modal] kbd {
+  display: none !important;
+}
+main:has(.home-viane) > .content-panel:first-child:not(:has(h1)) {
+  display: none;
+}
+main:has(.home-viane) .sl-container {
+  max-width: 70rem;
+}
+.viane-figure [data-diagram-render] svg {
+  display: block;
+  margin-inline: auto;
+}

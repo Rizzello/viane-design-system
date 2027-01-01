@@ -1,0 +1,36 @@
+---
+title: Code & diagrams
+---
+
+import CodeBlock from '@rizzello/viane-astro/CodeBlock';
+import Diagram from '@rizzello/viane-astro/Diagram';
+
+## Syntax highlighting
+
+<div class="not-content viane">
+  <CodeBlock
+    lang="java"
+    filename="PricingStrategy.java"
+    code={
+      '// Define a contract for variable behavior\npublic interface PricingStrategy {\n    BigDecimal calculate(Order order);\n}'
+    }
+  />
+</div>
+
+Shiki builds HTML from source during Astro rendering. Both themes are generated from Viane's token source. The text is selectable and keyboard users can focus scrollable code. The Copy action reports success or failure through a live region.
+
+## Mermaid diagrams
+
+<div class="not-content viane">
+  <Diagram
+    caption="Figure 1 — Strategy pattern structure."
+    description="PricingService depends on the PricingStrategy interface. StandardPricing and DiscountPricing both implement the interface."
+    source={
+      'classDiagram\n  class PricingService\n  class PricingStrategy {\n    <<interface>>\n    +calculate(Order) BigDecimal\n  }\n  class StandardPricing\n  class DiscountPricing\n  PricingService --> PricingStrategy\n  PricingStrategy <|.. StandardPricing\n  PricingStrategy <|.. DiscountPricing'
+    }
+  />
+</div>
+
+Mermaid is bundled locally and loaded on pages using the diagram component. This initial implementation renders client-side; equivalent text and source are available without JavaScript. For production article publishing, pre-rendering diagrams to SVG at build time remains a planned enhancement.
+
+Diagram color is not the sole means of understanding relationships. Keep labels meaningful, preserve source as text and supply descriptions. The shared Mermaid configuration sets strict security level; only render trusted author-controlled diagram sources.

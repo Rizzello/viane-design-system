@@ -1,0 +1,15 @@
+{
+  "name": "@rizzello/viane-showcase",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "slidev --host 0.0.0.0 --port 3030",
+    "build": "slidev build --base ${VIANE_BASE:-/}showcase/"
+  },
+  "dependencies": {
+    "@slidev/cli": "^54.0.0",
+    "@rizzello/slidev-theme-viane": "workspace:*",
+    "vue": "^3.5.0",
+    "@slidev/addon-mermaid": "^54.0.0"
+  }
+}

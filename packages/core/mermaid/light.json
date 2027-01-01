@@ -1,0 +1,25 @@
+{
+  "theme": "base",
+  "securityLevel": "strict",
+  "themeVariables": {
+    "darkMode": false,
+    "background": "#FAF9F6",
+    "primaryColor": "#FFFFFF",
+    "primaryTextColor": "#171A1C",
+    "primaryBorderColor": "#78838C",
+    "secondaryColor": "#E5F1F5",
+    "secondaryTextColor": "#171A1C",
+    "secondaryBorderColor": "#006B8C",
+    "tertiaryColor": "#F0EFEC",
+    "tertiaryTextColor": "#34393D",
+    "tertiaryBorderColor": "#78838C",
+    "lineColor": "#006B8C",
+    "textColor": "#34393D",
+    "edgeLabelBackground": "#FAF9F6",
+    "fontFamily": "IBM Plex Sans",
+    "fontSize": "16px",
+    "clusterBkg": "#F0EFEC",
+    "clusterBorder": "#78838C",
+    "nodeTextColor": "#171A1C"
+  }
+}

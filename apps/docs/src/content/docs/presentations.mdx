@@ -1,0 +1,108 @@
+---
+title: Slidev theme
+---
+
+import SlidePreview from '../../components/SlidePreview.astro';
+
+The preview loads the first slide from **Viane — Design for clarity**, a sample deck demonstrating the theme.
+
+<SlidePreview />
+
+## Showcase reading version
+
+This text version follows the nine-slide sample deck. Keep it synchronized with the showcase when its content changes.
+
+1. **Design for clarity.** Typography, modular geometry and technical communication. Paolo Rizzello · rizzello.dev.
+2. **Software engineering.** Understanding problems, evaluating solutions.
+3. **What problem are we solving?** Object creation is becoming complex; concrete implementations are tightly coupled; creation logic is scattered; variation needs explicit management.
+4. **Two approaches to object creation.** Factory Method creates a product, delegates creation to a method and lets subclasses vary it. Abstract Factory creates families of related products, uses a factory object and keeps product variants compatible.
+5. **Encapsulating behavior.** A stable contract lets the caller select behavior without knowing the implementation:
+
+   ```java
+   public interface PricingStrategy {
+       BigDecimal calculate(Order order);
+   }
+   ```
+
+6. **Strategy pattern.** The pricing service uses the pricing strategy interface; standard pricing and discount pricing implement it.
+7. **Security considerations.** Validate untrusted inputs at the appropriate boundary. Do not rely on presentation-layer validation alone.
+8. **A pattern is a decision, not a requirement.** Consider the cost of the abstraction.
+9. **Thank you.** [rizzello.dev](https://rizzello.dev) — Paolo Rizzello, Software Engineer.
+
+## Geometry
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Property</th>
+      <th scope="col">Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Reference canvas</th>
+      <td>960 × 540 (16:9)</td>
+    </tr>
+    <tr>
+      <th scope="row">Cell</th>
+      <td>14 × 14 px</td>
+    </tr>
+    <tr>
+      <th scope="row">Upper-right grid</th>
+      <td>18 cells</td>
+    </tr>
+    <tr>
+      <th scope="row">Lower-left grid</th>
+      <td>13 cells</td>
+    </tr>
+    <tr>
+      <th scope="row">Primary negative radial mask</th>
+      <td>165px fade, center 470px along corner diagonal</td>
+    </tr>
+    <tr>
+      <th scope="row">Grid opacity</th>
+      <td>36%</td>
+    </tr>
+    <tr>
+      <th scope="row">Mark</th>
+      <td>5 × 5 glyph, at 2 cells from top/right, 55% opacity</td>
+    </tr>
+    <tr>
+      <th scope="row">Main content margin</th>
+      <td>4 cells (56px)</td>
+    </tr>
+    <tr>
+      <th scope="row">Footer</th>
+      <td>2 cells from sides, bottom line 1 cell (14px) above bottom</td>
+    </tr>
+    <tr>
+      <th scope="row">Track / progress opacity</th>
+      <td>25% / 40%</td>
+    </tr>
+  </tbody>
+</table>
+
+The bottom-left mask is scaled by 13/18. The grids use the same cell size and anchor to the corresponding corners. Since the reference canvas is not an integer multiple of 14, opposite edges have independent modular origins, avoiding distorted cells. The corner marks are background decoration. The small footer retains readable labels; the progress track itself is decorative.
+
+## Available layouts
+
+`cover`, `section`, `default`, `two-cols`, `code`, `diagram`, `quote`, `statement`, `references`, `end`.
+
+```md
+---
+theme: '@rizzello/slidev-theme-viane'
+layout: cover
+colorSchema: auto
+routerMode: hash
+canvasWidth: 960
+aspectRatio: 16/9
+fonts:
+  provider: none
+---
+
+# Example presentation title
+
+Example presentation subtitle.
+```
+
+For personal talks, use the glider mark under `defaults` in the deck headmatter. Viane's official mark remains Mosaic. The showcase uses the actual theme, shared tokens and shared decoration generator. Slidev provides presentation navigation and presenter view; the final website should link to the assembled static deck and provide readable HTML or Markdown and PDF where appropriate. Avoid publishing private speaker notes.

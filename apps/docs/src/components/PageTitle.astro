@@ -1,0 +1,5 @@
+---
+const { entry } = Astro.locals.starlightRoute;
+---
+
+{entry.id !== '' && entry.id !== 'index' && <h1 id="_top">{entry.data.title}</h1>}

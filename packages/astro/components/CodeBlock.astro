@@ -1,0 +1,60 @@
+---
+import { Code } from 'astro:components';
+import light from '@rizzello/viane-core/shiki/light.json';
+import dark from '@rizzello/viane-core/shiki/dark.json';
+interface Props {
+  code: string;
+  lang?: string;
+  filename?: string;
+  copyLabel?: string;
+  successLabel?: string;
+  failureLabel?: string;
+}
+const {
+  code,
+  lang = 'text',
+  filename = lang,
+  copyLabel = 'Copy code',
+  successLabel = 'Code copied',
+  failureLabel = 'Copy failed; select and copy manually',
+} = Astro.props;
+---
+
+<div class="viane-code" data-viane-code>
+  <header>
+    <span class="viane-meta">{filename}</span>
+    <button
+      type="button"
+      class="viane-button secondary copy"
+      data-success={successLabel}
+      data-failure={failureLabel}
+      hidden
+    >
+      {copyLabel}
+    </button>
+    <span role="status" aria-live="polite"></span>
+  </header>
+  <div tabindex="0" role="region" aria-label={'Code: ' + filename}>
+    <Code
+      code={code}
+      lang={lang as any}
+      themes={{ light: light as any, dark: dark as any }}
+      defaultColor={false}
+    />
+  </div>
+</div>
+<script>
+  for (const block of document.querySelectorAll<HTMLElement>('[data-viane-code]')) {
+    const button = block.querySelector<HTMLButtonElement>('button')!;
+    const status = block.querySelector<HTMLElement>('[role=status]')!;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(block.querySelector('pre')?.textContent ?? '');
+        status.textContent = button.dataset.success!;
+      } catch {
+        status.textContent = button.dataset.failure!;
+      }
+    });
+  }
+</script>

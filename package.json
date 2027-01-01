@@ -1,0 +1,27 @@
+{
+  "name": "viane-design-system",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A typography-first design system for technical publishing and presentations.",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "tokens": "node scripts/generate.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "dev": "pnpm --filter @rizzello/viane-docs dev",
+    "slides": "pnpm --filter @rizzello/viane-showcase dev",
+    "build": "pnpm tokens && pnpm test && pnpm --filter @rizzello/viane-docs build && pnpm --filter @rizzello/viane-showcase build && node scripts/assemble.mjs",
+    "preview": "node scripts/serve.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test:browser": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@playwright/test": "^1.51.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2"
+  }
+}

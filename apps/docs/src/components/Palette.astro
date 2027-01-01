@@ -1,0 +1,138 @@
+---
+import tokens from '@rizzello/viane-core/tokens' with { type: 'json' };
+const groups = [
+  {
+    name: 'Neutrals',
+    keys: [
+      'canvas',
+      'surface',
+      'surface-muted',
+      'surface-elevated',
+      'heading',
+      'text',
+      'text-secondary',
+      'text-muted',
+      'border',
+      'border-functional',
+    ],
+  },
+  {
+    name: 'Accent & controls',
+    keys: [
+      'accent',
+      'accent-hover',
+      'accent-active',
+      'on-accent',
+      'accent-subtle',
+      'on-accent-subtle',
+      'focus',
+      'disabled-bg',
+      'disabled-text',
+    ],
+  },
+  {
+    name: 'Callouts',
+    keys: [
+      'info-fg',
+      'info-bg',
+      'success-fg',
+      'success-bg',
+      'warning-fg',
+      'warning-bg',
+      'danger-fg',
+      'danger-bg',
+      'note-fg',
+      'note-bg',
+    ],
+  },
+  {
+    name: 'Syntax',
+    keys: [
+      'code-bg',
+      'code-plain',
+      'code-keyword',
+      'code-string',
+      'code-number',
+      'code-function',
+      'code-type',
+      'code-comment',
+      'code-operator',
+    ],
+  },
+];
+---
+
+<div class="not-content palette">
+  {groups.map((g) => (
+    <section>
+      <h2>{g.name}</h2>
+      <div class="palette-head">
+        <span>Semantic token</span>
+        <span>Light</span>
+        <span>Dark</span>
+      </div>
+      {g.keys.map((k) => (
+        <div class="palette-row">
+          <code>{k}</code>
+          {['light', 'dark'].map((mode) => (
+            <span>
+              <i style={`background:${tokens.colors[mode][k]}`}></i>
+              <code>{tokens.colors[mode][k]}</code>
+            </span>
+          ))}
+        </div>
+      ))}
+    </section>
+  ))}
+</div>
+<style>
+  .palette section + section {
+    margin-top: 2rem;
+  }
+  .palette h2 {
+    font: 600 1.7rem var(--viane-font-editorial);
+    margin-bottom: 1rem;
+  }
+  .palette-head,
+  .palette-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--viane-border);
+    font-size: 0.85rem;
+  }
+  .palette-head {
+    font-weight: 600;
+  }
+  .palette-row > span {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+  .palette-row i {
+    width: 26px;
+    height: 26px;
+    display: block;
+    border: 1px solid var(--viane-border-functional);
+    flex: none;
+  }
+  .palette-row code {
+    overflow-wrap: anywhere;
+    font-size: 0.8rem;
+  }
+  .palette-row > code {
+    color: var(--viane-heading);
+  }
+  @media (max-width: 480px) {
+    .palette-row i {
+      width: 18px;
+      height: 18px;
+    }
+    .palette-row {
+      gap: 0.25rem;
+    }
+  }
+</style>

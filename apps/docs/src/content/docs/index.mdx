@@ -1,0 +1,69 @@
+---
+title: Viane — Personal Design System
+description: Typography-first foundations for technical publishing and presentations.
+template: splash
+---
+
+import Brand from '@rizzello/viane-astro/Brand';
+import Button from '@rizzello/viane-astro/Button';
+import WebsitePreview from '../../components/WebsitePreview.astro';
+import SlidePreview from '../../components/SlidePreview.astro';
+
+<div class="not-content viane home-viane" style="max-width:70rem;margin:auto">
+  <Brand
+    name="Viane"
+    tagline="Personal Design System"
+    href={import.meta.env.BASE_URL}
+    id="home-brand"
+  />
+  <div style="border-top:1px solid var(--viane-heading);padding:2rem 0 1.5rem">
+    <h1 id="_top" style="font-size:clamp(2.5rem,5vw,3.5rem);max-width:20ch;margin:0 0 1rem">
+      Design for clarity.
+    </h1>
+    <p class="viane-prose">
+      Paolo Rizzello’s personal design system for technical writing, open-source projects and
+      presentations. A shared visual language built around typography, modular geometry and
+      accessibility.
+    </p>
+    <div style="display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem">
+      <Button href={import.meta.env.BASE_URL + 'overview/'}>Explore the system</Button>
+      <Button secondary href="https://github.com/Rizzello/viane-design-system">
+        Source on GitHub
+      </Button>
+    </div>
+    <p class="viane-meta" style="margin-top:1rem">
+      v0.1.0 · Design &amp; docs: CC BY 4.0 · Software: MIT
+    </p>
+  </div>
+  <div class="home-examples">
+    <section>
+      <h2>Web publishing</h2>
+      <p>Editorial typography, semantic colors and reusable Astro components.</p>
+      <WebsitePreview compact />
+    </section>
+    <section>
+      <h2>Presentations</h2>
+      <p>A sample Slidev deck with layouts, corner grids, code and diagrams.</p>
+      <SlidePreview />
+    </section>
+  </div>
+  <section class="home-foundations">
+    <h2>Foundations</h2>
+    <ul>
+      <li>
+        <a href={import.meta.env.BASE_URL + 'colors/'}>Semantic colors and contrast</a>
+      </li>
+      <li>
+        <a href={import.meta.env.BASE_URL + 'typography/'}>Typography and layout</a>
+      </li>
+      <li>
+        <a href={import.meta.env.BASE_URL + 'brand/'}>Logo playground</a>
+      </li>
+      <li>
+        <a href={import.meta.env.BASE_URL + 'accessibility/'}>Accessibility requirements</a>
+      </li>
+    </ul>
+  </section>
+</div>
+
+<style>{`.home-examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem;border-top:1px solid var(--viane-border);padding-top:2rem}.home-examples>section>h2,.home-foundations>h2{font-size:1.8rem;margin-bottom:.5rem}.home-examples>section>p{margin-bottom:1rem}.home-examples>section{min-width:0}.home-foundations{border-top:1px solid var(--viane-border);margin-top:2rem;padding-top:1.5rem}.home-foundations ul{display:flex;flex-wrap:wrap;gap:.5rem 2rem;padding-left:1.25rem}@media(max-width:850px){.home-examples{grid-template-columns:1fr}}`}</style>

@@ -1,0 +1,45 @@
+{
+  "name": "@rizzello/slidev-theme-viane",
+  "version": "0.1.0",
+  "description": "A typography-first Slidev theme for technical talks, powered by Viane design tokens.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rizzello/viane-design-system.git",
+    "directory": "packages/slidev-theme"
+  },
+  "keywords": [
+    "slidev-theme",
+    "slidev"
+  ],
+  "files": [
+    "components",
+    "layouts",
+    "styles",
+    "setup",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@rizzello/viane-core": "workspace:*",
+    "@slidev/types": "^54.0.0",
+    "mermaid": "^12.4.1"
+  },
+  "peerDependencies": {
+    "@slidev/cli": "^54.0.0",
+    "vue": "^3.5.0",
+    "@slidev/client": "^54.0.0"
+  },
+  "slidev": {
+    "defaults": {
+      "colorSchema": "auto",
+      "canvasWidth": 960,
+      "aspectRatio": "16/9",
+      "fonts": {
+        "provider": "none"
+      },
+      "transition": "none"
+    },
+    "colorSchema": "both"
+  }
+}

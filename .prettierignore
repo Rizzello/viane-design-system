@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.astro/
+.slidev/
+.pnpm-store/
+playwright-report/
+test-results/
+pnpm-lock.yaml
+# Slidev uses Markdown delimiters that Prettier rewrites as thematic breaks.
+apps/slidev-showcase/slides.md
+packages/core/styles/colors.css
+packages/core/styles/typography.css
+packages/core/styles/slide-geometry.css
+packages/core/shiki/*.json
+packages/core/mermaid/*.json
+LICENSES/
+.agents/skills/wcag-22-aa/LICENSE

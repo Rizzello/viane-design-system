@@ -1,0 +1,83 @@
+---
+interface Props {
+  label?: string;
+  systemLabel?: string;
+  lightLabel?: string;
+  darkLabel?: string;
+  target?: string;
+  storageKey?: string;
+}
+const {
+  label = 'Color theme',
+  systemLabel = 'System',
+  lightLabel = 'Light',
+  darkLabel = 'Dark',
+  target,
+  storageKey = 'viane-theme',
+} = Astro.props;
+---
+
+<label>
+  {label}{' '}
+  <select
+    class="viane-focus"
+    data-viane-theme
+    data-theme-target={target}
+    data-theme-storage-key={storageKey}
+    aria-label={label}
+  >
+    <option value="system">{systemLabel}</option>
+    <option value="light">{lightLabel}</option>
+    <option value="dark">{darkLabel}</option>
+  </select>
+</label>
+<script>
+  for (const select of document.querySelectorAll<HTMLSelectElement>('[data-viane-theme]')) {
+    const root = document.documentElement;
+    const target = select.dataset.themeTarget
+      ? document.querySelector<HTMLElement>(select.dataset.themeTarget)
+      : root;
+    if (!target) continue;
+    const storageKey = select.dataset.themeStorageKey || 'viane-theme';
+    const valid = (value: string | null): value is 'system' | 'light' | 'dark' =>
+      value === 'system' || value === 'light' || value === 'dark';
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem(storageKey);
+    } catch {}
+    const rootTheme = root.dataset.theme;
+    const initial =
+      target === root
+        ? rootTheme === 'light' || rootTheme === 'dark'
+          ? rootTheme
+          : valid(saved)
+            ? saved
+            : 'system'
+        : valid(saved)
+          ? saved
+          : rootTheme === 'light' || rootTheme === 'dark'
+            ? rootTheme
+            : 'system';
+    const apply = (value: string) => {
+      if (value === 'system') target.removeAttribute('data-theme');
+      else target.dataset.theme = value;
+    };
+    select.value = initial;
+    apply(initial);
+    select.addEventListener('change', () => {
+      apply(select.value);
+      try {
+        localStorage.setItem(storageKey, select.value);
+      } catch {}
+    });
+  }
+</script>
+<style>
+  select {
+    min-height: 44px;
+    background: var(--viane-canvas);
+    color: var(--viane-heading);
+    border: 1px solid var(--viane-border-functional);
+    font: inherit;
+  }
+</style>

@@ -1,0 +1,117 @@
+---
+title: Layouts
+description: Reusable page structures for technical articles, project case studies and content indexes.
+---
+
+import ArticleHeader from '@rizzello/viane-astro/ArticleHeader';
+import ArticlePreview from '@rizzello/viane-astro/ArticlePreview';
+import ProjectPreview from '@rizzello/viane-astro/ProjectPreview';
+import ProjectSummary from '@rizzello/viane-astro/ProjectSummary';
+
+Viane keeps page templates semantic and small. Use the same reading measure and type scale across article and project pages; change the content structure to fit the task.
+
+## Article
+
+Use one page-level heading, a short summary and publication metadata. Keep the body in a readable measure and make each section describe one step in the explanation.
+
+<div class="not-content viane-layout-preview viane">
+  <ArticleHeader
+    eyebrow="Example category"
+    title="Example article title"
+    summary="Example summary text for a technical article."
+    author="Example author"
+    publishedAt="2026-01-01"
+    publishedLabel="Example date"
+    readingTime="Example reading time"
+    topics={['Example topic', 'Another topic']}
+  />
+  <article class="viane-prose viane-layout-body">
+    <h2>Example section heading</h2>
+    <p>Example paragraph text demonstrates the article measure, line height and heading rhythm.</p>
+    <p>
+      Use code, diagrams and callouts where they help explain the subject. Keep their captions and
+      text alternatives close to the content they support.
+    </p>
+  </article>
+</div>
+
+## Project case study
+
+Start with the project summary, then explain the problem, constraints, approach and outcome. Link to source code or a demo only when those destinations exist.
+
+<div class="not-content viane-layout-preview viane">
+  <ProjectSummary
+    title="Example project title"
+    description="Example description text showing the purpose and context of a project."
+    role="Example role"
+    status="Example status"
+    period="Example period"
+    technologies={['Technology one', 'Technology two']}
+    links={[
+      { label: 'Example source', href: 'https://example.com/source' },
+      { label: 'Example demo', href: 'https://example.com/demo' },
+    ]}
+  />
+  <article class="viane-prose viane-layout-body">
+    <h2>Problem</h2>
+    <p>Describe the user need, technical constraint or research question that shaped the work.</p>
+    <h2>Approach</h2>
+    <p>Explain the decisions and trade-offs that led to the implementation.</p>
+    <h2>Outcome</h2>
+    <p>Summarize what changed and what remains to be explored.</p>
+  </article>
+</div>
+
+## Content indexes
+
+Use previews for archive pages and related-content sections. Keep summaries short; the destination page owns the full explanation.
+
+<div class="not-content viane-layout-preview viane">
+  <h2>Articles</h2>
+  <ArticlePreview
+    title="Example article title"
+    href="https://example.com/article-one"
+    summary="Example summary text for an article preview."
+    publishedAt="2026-01-01"
+    publishedLabel="Example date"
+    readingTime="Example reading time"
+    topics={['Example topic']}
+  />
+  <ArticlePreview
+    title="Another example article"
+    href="https://example.com/article-two"
+    summary="A second example summary for an article preview."
+    publishedAt="2026-01-01"
+    publishedLabel="Example date"
+    topics={['Another topic']}
+  />
+  <h2>Projects</h2>
+  <ProjectPreview
+    title="Example project title"
+    href="https://example.com/project-one"
+    description="Example description text showing the purpose and scope of a project."
+    status="Example status"
+    technologies={['Technology one', 'Technology two']}
+  />
+  <ProjectPreview
+    title="Another example project"
+    href="https://example.com/project-two"
+    description="A second example description for a project preview."
+    status="Another status"
+    technologies={['Technology three']}
+  />
+</div>
+
+## Composition
+
+Use the components for their content roles and keep the page shell outside the article or project body:
+
+```astro
+<main id="main-content" class="viane viane-layout" tabindex="-1">
+  <ArticleHeader title="Example article title" summary="Example summary text." />
+  <article class="viane-prose">
+    <h2>Example section heading</h2>
+    <p>Example body text.</p>
+  </article>
+</main>
+```

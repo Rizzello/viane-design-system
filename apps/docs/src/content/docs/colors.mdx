@@ -1,0 +1,22 @@
+---
+title: Colors
+---
+
+import Palette from '../../components/Palette.astro';
+
+Colors are defined by role, not by appearance. `packages/core/tokens.json` is the authoritative source; `pnpm tokens` regenerates CSS plus syntax and diagram themes.
+
+The brand blue is `#006B8C`. The light canvas is warm neutral `#FAF9F6`; the dark canvas is subtly cool `#1E2225`. The dark accent is `#65BEDB`.
+
+<Palette />
+
+## Rules
+
+- Use heading and text tokens for reading; secondary and muted text remain legible.
+- Use accent for links, controls and marks; underline text links.
+- Use functional borders for control boundaries and meaningful diagram contours. The decorative border is not a control boundary.
+- Pair accent backgrounds with `on-accent`, not the generic text token.
+- Use matching status foreground/background pairs, with neutral body text, icon and label.
+- Grid lines and slide progress tracks are decorative only. Never encode essential information by opacity alone.
+
+The contrast test suite covers the approved text/surface, status, code, button, focus and control-border pairs. Arbitrary combinations or user-defined accents are not automatically guaranteed to pass.

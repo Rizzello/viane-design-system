@@ -1,0 +1,61 @@
+---
+interface Props {
+  title: string;
+  href: string;
+  summary: string;
+  publishedAt?: string;
+  publishedLabel?: string;
+  readingTime?: string;
+  topics?: string[];
+  publishedTerm?: string;
+  readingTimeTerm?: string;
+  topicsLabel?: string;
+}
+
+const {
+  title,
+  href,
+  summary,
+  publishedAt,
+  publishedLabel = publishedAt,
+  readingTime,
+  topics = [],
+  publishedTerm = 'Published',
+  readingTimeTerm = 'Reading time',
+  topicsLabel = 'Topics',
+} = Astro.props;
+---
+
+<article class="viane-article-preview">
+  <header>
+    <h2>
+      <a href={href}>{title}</a>
+    </h2>
+    {(publishedAt || readingTime) && (
+      <dl class="viane-preview-meta">
+        {publishedAt && (
+          <div>
+            <dt>{publishedTerm}</dt>
+            <dd>
+              <time datetime={publishedAt}>{publishedLabel}</time>
+            </dd>
+          </div>
+        )}
+        {readingTime && (
+          <div>
+            <dt>{readingTimeTerm}</dt>
+            <dd>{readingTime}</dd>
+          </div>
+        )}
+      </dl>
+    )}
+  </header>
+  <p class="viane-preview-description">{summary}</p>
+  {topics.length > 0 && (
+    <ul class="viane-preview-topics" aria-label={topicsLabel}>
+      {topics.map((topic) => (
+        <li>{topic}</li>
+      ))}
+    </ul>
+  )}
+</article>

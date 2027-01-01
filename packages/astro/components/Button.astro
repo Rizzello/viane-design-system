@@ -1,0 +1,23 @@
+---
+interface Props {
+  href?: string;
+  secondary?: boolean;
+  disabled?: boolean;
+  type?: 'button' | 'submit' | 'reset';
+}
+const { href, secondary = false, disabled = false, type = 'button' } = Astro.props;
+---
+
+{href && !disabled ? (
+  <a class:list={['viane-button', 'viane-focus', { secondary }]} href={href}>
+    <slot />
+  </a>
+) : (
+  <button
+    class:list={['viane-button', 'viane-focus', { secondary }]}
+    type={type}
+    disabled={disabled}
+  >
+    <slot />
+  </button>
+)}

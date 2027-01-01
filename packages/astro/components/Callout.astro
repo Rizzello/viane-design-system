@@ -1,0 +1,25 @@
+---
+interface Props {
+  type?: 'info' | 'success' | 'warning' | 'danger' | 'note';
+  title?: string;
+}
+const {
+  type = 'note',
+  title = {
+    info: 'Information',
+    success: 'Success',
+    warning: 'Warning',
+    danger: 'Danger',
+    note: 'Note',
+  }[Astro.props.type ?? 'note'],
+} = Astro.props;
+const icon = { info: 'ⓘ', success: '✓', warning: '⚠', danger: '!', note: '▤' }[type];
+---
+
+<aside class:list={['viane-callout', type]} aria-label={title}>
+  <div class="viane-callout-title">
+    <span aria-hidden="true">{icon}</span>
+    {title}
+  </div>
+  <slot />
+</aside>
