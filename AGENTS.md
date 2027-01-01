@@ -10,3 +10,4 @@ Viane is an Astro and Slidev design system for technical publishing. Read [ARCHI
 - Update documentation and examples when public component APIs change. Do not assume workspace packages are published.
 - Project-specific agent skills are under `.agents/skills/`; read the relevant `SKILL.md` for design system or CI work.
 - For WCAG 2.2 audits and accessibility remediation, use `.agents/skills/wcag-22-aa/SKILL.md` alongside the project's accessibility audit tracker.
+- Preserve privacy by design and by default: minimize data and browser storage, keep runtime assets local, and assess privacy implications before adding external services, tracking or new data collection. Update the privacy notice when behavior changes.

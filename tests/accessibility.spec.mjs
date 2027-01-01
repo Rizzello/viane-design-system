@@ -21,6 +21,7 @@ const routes = [
   'presentations/',
   'installation/',
   'accessibility/',
+  'privacy/',
   'licensing/',
   'roadmap/',
 ];

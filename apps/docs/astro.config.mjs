@@ -24,6 +24,7 @@ export default defineConfig({
       components: {
         SiteTitle: './src/components/SiteTitle.astro',
         PageTitle: './src/components/PageTitle.astro',
+        Footer: './src/components/Footer.astro',
       },
       expressiveCode: false,
       sidebar: [
@@ -67,6 +68,7 @@ export default defineConfig({
         {
           label: 'Project',
           items: [
+            { label: 'Privacy', slug: 'privacy' },
             { label: 'Licensing', slug: 'licensing' },
             { label: 'Roadmap', slug: 'roadmap' },
           ],

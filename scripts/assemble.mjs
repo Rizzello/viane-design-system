@@ -26,6 +26,7 @@ writeFileSync(
     ['Typography and layout', 'typography'],
     ['Brand', 'brand'],
     ['Accessibility', 'accessibility'],
+    ['Privacy', 'privacy'],
     ['Web components', 'components'],
     ['Code and diagrams', 'technical'],
     ['Layouts', 'layouts'],

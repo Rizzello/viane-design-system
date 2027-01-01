@@ -4,6 +4,12 @@ title: Accessibility
 
 Viane targets [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/). This is an engineering target, not a certification or claim that all pages conform.
 
+Applications built with Viane must assess their own accessibility, including content and integrations. To report an accessibility issue in Viane, use the <a href="https://github.com/Rizzello/viane-design-system/issues" target="_blank" rel="noopener noreferrer">GitHub issue tracker <span aria-hidden="true">↗&#xFE0E;</span><span class="viane-new-tab-label"> (opens in a new tab)</span></a>; issues are public, so do not include sensitive information.
+
+## Links opening a new tab
+
+In this documentation, external links open in a new tab; links to rizzello.dev are treated as part of the same personal site and open in the current tab. When a link opens a new tab, indicate this visually with `↗` and include “opens in a new tab” in its accessible name. Hide the decorative arrow from assistive technology and use `rel="noopener noreferrer"` with `target="_blank"`. Apply this convention to external links and to internal links that open a new tab.
+
 ## Automated checks
 
 `pnpm test` verifies defined foreground/background contrast pairs (normal text ≥4.5:1, primary copy ≥7:1, functional borders and focus ≥3:1) and geometry invariants. `pnpm test:browser` uses Playwright and axe-core for representative pages, both themes, keyboard interactions and narrow viewports. Tests are included in continuous integration.

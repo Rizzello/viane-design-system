@@ -2,7 +2,7 @@
 title: Licensing & attribution
 ---
 
-Viane is Paolo Rizzello's personal design system.
+Viane is an independent, non-commercial personal project maintained by Paolo Rizzello. Its use does not imply affiliation with or endorsement by the frameworks it uses. Using Viane does not automatically make a product conform to WCAG; each application requires its own assessment.
 
 - Design specifications, documentation and original design examples: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - Source code, CSS, tokens and framework adapters: [MIT](https://opensource.org/license/mit).

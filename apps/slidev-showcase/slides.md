@@ -121,6 +121,6 @@ layout: end
 
 # Thank you.
 
-[**rizzello.dev**](https://rizzello.dev)
+<a href="https://rizzello.dev"><strong>rizzello.dev</strong></a>
 
 Paolo Rizzello · Software Engineer

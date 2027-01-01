@@ -8,10 +8,11 @@
     "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview"
   },
   "dependencies": {
-    "astro": "^6.0.0",
     "@astrojs/starlight": "^0.39.0",
-    "@rizzello/viane-core": "workspace:*",
     "@rizzello/viane-astro": "workspace:*",
-    "mermaid": "^11.4.0"
+    "@rizzello/viane-core": "workspace:*",
+    "astro": "^6.0.0",
+    "mermaid": "^11.4.0",
+    "parse5": "8.1.1"
   }
 }
